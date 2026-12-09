@@ -1,0 +1,13 @@
+{
+  "name": "navdesign",
+  "owner": { "name": "nandapranav" },
+  "plugins": [
+    {
+      "name": "navdesign",
+      "source": "./",
+      "description": "Locks Claude in for website design: a design-first workflow, aesthetic directions, design systems, anti-slop rules, and an HTML audit script.",
+      "version": "1.0.0",
+      "category": "design"
+    }
+  ]
+}

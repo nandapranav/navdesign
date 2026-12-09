@@ -1,0 +1,10 @@
+{
+  "name": "navdesign",
+  "version": "1.0.0",
+  "description": "Locks Claude in for website design: a design-first workflow, 10 aesthetic directions, type/color/layout/motion systems, anti-slop rules, and an HTML audit script.",
+  "author": { "name": "nandapranav" },
+  "homepage": "https://github.com/nandapranav/navdesign",
+  "repository": "https://github.com/nandapranav/navdesign",
+  "license": "MIT",
+  "keywords": ["design", "web-design", "frontend", "ui", "ux", "css", "landing-page", "accessibility"]
+}
