@@ -2,13 +2,16 @@
 
 **Free, open-source website design skill and plugin for Claude Code and Claude.** Build better landing pages, portfolios, SaaS sites and web app UIs: less generic, more distinctive, accessible and fast.
 
+**[Live demo →](https://nandapranav.github.io/navdesign/)** (the demo page was built with NavDesign itself)
+
 A Claude skill that locks Claude in for designing and building websites. It replaces generic, templated output with a design-first workflow: pick a direction, define a system, write real copy, build, then verify in a browser.
 
 ## What you get
 
-- **A 7-step loop** — brief, direction, structure, system, build, verify, report
+- **An 8-step loop** — brief, direction, structure, system, build, verify, report
 - **10 aesthetic directions** — editorial, Swiss, neo-brutalist, dark technical, soft SaaS, luxury, retro-futurist, organic, data-dense, maximalist, each with palette, type pairs and signature moves
 - **Design systems** — fluid type scale, color roles, spacing tokens, grid and section patterns
+- **Wow module** — shader backdrops, scroll-driven storytelling, View Transitions, kinetic type, magnetic cursors, with performance and reduced-motion guardrails
 - **Components and motion** — buttons, nav, forms, cards, states, reduced-motion-safe animation recipes
 - **Copy guidance** — page structure by site type, headline and CTA formulas
 - **Anti-slop table** — the generic patterns to avoid and what to do instead

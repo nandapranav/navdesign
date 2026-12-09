@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NavDesign — Free Claude skill for designing stunning websites</title>
+<meta name="description" content="NavDesign is a free, open-source Claude Code skill and plugin that makes Claude design better websites: design-first workflow, 10 aesthetic directions, shader visuals, scroll-driven transitions and an accessibility audit.">
+<meta property="og:title" content="NavDesign — Make Claude a world-class web designer">
+<meta property="og:description" content="Free Claude Code skill for website design. Install in one command.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07060d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b6ff3b'/%3E%3Cpath d='M9 23V9l14 14V9' stroke='%2307060d' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#07060d;--surface:#110f1c;--border:rgb(255 255 255/.1);--text:#f1eef9;--muted:#a49fbb;--accent:#b6ff3b;--accent2:#7c5cff;--font:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:1.05rem/1.6 var(--font);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.container{width:min(1160px,100% - 2rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;background:var(--accent);color:#000;padding:.7rem 1rem;z-index:50}.skip:focus{left:1rem;top:1rem}
+#progress{position:fixed;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:0 50%;transform:scaleX(0);z-index:40}
+header{position:fixed;inset:0 0 auto 0;z-index:30;backdrop-filter:blur(14px);background:rgb(7 6 13/.55);border-bottom:1px solid var(--border)}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:64px}
+.logo{font-weight:700;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}.logo span{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.4rem;border-radius:999px;background:var(--accent);color:#07060d;font-weight:700;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.btn:hover{box-shadow:0 0 0 6px rgb(182 255 59/.18),0 10px 40px -8px rgb(182 255 59/.6)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{box-shadow:none;border-color:var(--text)}
+.btn.sm{min-height:44px;padding:0 1.1rem;font-size:.95rem}
+
+.hero{position:relative;min-height:100dvh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:7rem 0 5rem}
+#gl{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(60% 50% at 30% 30%,#3b2a8f,transparent),radial-gradient(50% 50% at 75% 70%,#7a2b6b,transparent),#0a0814}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--bg)),radial-gradient(circle at 50% 50%,transparent 40%,rgb(7 6 13/.6));pointer-events:none}
+.hero-in{position:relative;z-index:2}
+.pill{display:inline-flex;gap:.5rem;align-items:center;padding:.4rem .9rem;border:1px solid var(--border);border-radius:99px;font-size:.85rem;color:var(--muted);background:rgb(255 255 255/.04);backdrop-filter:blur(8px)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+h1{font-size:clamp(3rem,1.2rem + 9vw,9rem);line-height:.92;letter-spacing:-.05em;font-weight:800;margin:1.5rem auto 1.5rem;max-width:14ch;text-wrap:balance}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+h1 .w b{display:inline-block;font-weight:inherit;transform:translateY(110%) rotate(6deg);filter:blur(10px)}
+.go h1 .w b{animation:up 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*90ms + 200ms)}
+@keyframes up{to{transform:none;filter:none}}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),#5ef2ff 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:52ch;margin:0 auto 2.2rem;color:var(--muted);font-size:clamp(1.05rem,1rem + .4vw,1.3rem)}
+.cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.fade{opacity:0;transform:translateY(20px)}.go .fade{animation:fin .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--d,0)*1ms + 900ms)}
+@keyframes fin{to{opacity:1;transform:none}}
+.install{margin:2.2rem auto 0;display:inline-flex;align-items:center;gap:1rem;font:.9rem var(--mono);background:rgb(0 0 0/.5);border:1px solid var(--border);border-radius:14px;padding:.8rem 1rem;max-width:100%;overflow-x:auto}
+.install code{color:var(--accent);white-space:nowrap}
+.install button{font:inherit;color:var(--muted);background:none;border:1px solid var(--border);border-radius:8px;padding:.3rem .6rem;cursor:pointer;min-height:32px}
+.install button:hover{color:var(--text)}
+
+.marquee{border-block:1px solid var(--border);overflow:hidden;padding:1.1rem 0;background:var(--surface)}
+.track{display:flex;gap:3rem;width:max-content;animation:mq 38s linear infinite;font-size:clamp(1.4rem,1rem + 2vw,2.6rem);font-weight:700;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgb(255 255 255/.35)}
+.track span:nth-child(3n){color:var(--accent);-webkit-text-stroke:0}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding-block:clamp(5rem,10vw,9rem)}
+.eyebrow{font:600 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+h2{font-size:clamp(2.2rem,1.2rem + 4vw,4.6rem);line-height:1;letter-spacing:-.04em;font-weight:800;max-width:16ch;text-wrap:balance}
+.lede{color:var(--muted);max-width:55ch;margin-top:1.2rem}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3.5rem}
+.panel{border:1px solid var(--border);border-radius:24px;padding:1.6rem;background:var(--surface)}
+.panel h3{font:600 .8rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem}
+.panel.win{border-color:rgb(182 255 59/.5);box-shadow:0 0 80px -30px var(--accent)}
+.panel.win h3{color:var(--accent)}
+.panel ul{list-style:none;padding:0;display:grid;gap:.7rem}
+.panel li{padding-left:1.7rem;position:relative}
+.panel li::before{content:"×";position:absolute;left:0;color:#ff6b6b;font-weight:700}
+.panel.win li::before{content:"✓";color:var(--accent)}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:3.5rem}
+.card{--mx:50%;--my:50%;position:relative;border:1px solid var(--border);border-radius:24px;padding:1.8rem;background:var(--surface);overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .25s ease-out,border-color .3s;will-change:transform}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgb(182 255 59/.14),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:rgb(255 255 255/.25)}.card:hover::before{opacity:1}
+.card h3{font-size:1.5rem;letter-spacing:-.03em;margin:.6rem 0 .5rem}
+.card p{color:var(--muted)}
+.card .n{font:.8rem var(--mono);color:var(--accent)}
+.c1{grid-column:span 4}.c2{grid-column:span 2}.c3{grid-column:span 2}.c4{grid-column:span 2}.c5{grid-column:span 2}
+.big{font-size:clamp(3rem,2rem + 5vw,6rem);font-weight:800;letter-spacing:-.05em;line-height:1;background:linear-gradient(100deg,var(--accent),#5ef2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1.5rem;list-style:none;padding:0;margin-top:3.5rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--border);padding-top:1.2rem}
+.steps li::before{content:counter(s,decimal-leading-zero);font:.85rem var(--mono);color:var(--accent)}
+.steps b{display:block;font-size:1.25rem;letter-spacing:-.02em;margin:.4rem 0}
+.steps span{color:var(--muted)}
+
+.final{text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:80%;background:radial-gradient(50% 60% at 50% 100%,rgb(124 92 255/.5),transparent);filter:blur(30px)}
+.final .in{position:relative}.final h2{margin-inline:auto}.final .cta{margin-top:2.2rem}
+footer{border-top:1px solid var(--border);padding-block:2rem;color:var(--muted);font-size:.9rem}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+.rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0)*1ms)}
+.rv.in{opacity:1;transform:none}
+html:not(.js) .rv,html:not(.js) .fade,html:not(.js) h1 .w b{opacity:1;transform:none;filter:none}
+@media (max-width:820px){.compare{grid-template-columns:1fr}.c1,.c2,.c3,.c4,.c5{grid-column:1/-1}.nav .long{display:none}}
+@media (min-width:821px){.nav .short{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv,.fade{opacity:1;transform:none}h1 .w b{transform:none;filter:none}.track{animation:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+<header><div class="container nav">
+  <a class="logo" href="#top" aria-label="NavDesign home">Nav<span>Design</span></a>
+  <a class="btn sm" href="https://github.com/nandapranav/navdesign"><span class="long">Get it free on GitHub</span><span class="short">GitHub</span></a>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="container hero-in" id="hero">
+    <p class="pill fade" style="--d:0"><i></i> Free &amp; open source · MIT</p>
+    <h1 aria-label="Make Claude design like a studio.">
+      <span class="w"><b style="--i:0">Make</b></span> <span class="w"><b style="--i:1">Claude</b></span> <span class="w"><b style="--i:2">design</b></span> <span class="w"><b style="--i:3">like</b></span> <span class="w"><b style="--i:4"><em>a&nbsp;studio.</em></b></span>
+    </h1>
+    <p class="sub fade" style="--d:200">NavDesign is a Claude skill that turns “build me a website” into distinctive, accessible, fast pages with real design systems, shader visuals and scroll-driven motion.</p>
+    <div class="cta fade" style="--d:350">
+      <a class="btn" href="https://github.com/nandapranav/navdesign#install">Install in one command</a>
+      <a class="btn ghost" href="#how">How it works</a>
+    </div>
+    <div class="install fade" style="--d:500"><code id="cmd">/plugin marketplace add nandapranav/navdesign</code><button type="button" id="copy" aria-label="Copy install command">Copy</button></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Design systems</span><span>View Transitions</span><span>WebGL shaders</span><span>Scroll-driven motion</span><span>Accessibility audit</span><span>10 aesthetic directions</span>
+  <span>Design systems</span><span>View Transitions</span><span>WebGL shaders</span><span>Scroll-driven motion</span><span>Accessibility audit</span><span>10 aesthetic directions</span>
+</div></div>
+
+<section class="container">
+  <p class="eyebrow rv">Why it exists</p>
+  <h2 class="rv" style="--d:80">Stop shipping the same purple gradient.</h2>
+  <p class="lede rv" style="--d:140">Without direction, AI-built sites converge on one look. NavDesign forces a point of view first, then checks the result in a real browser.</p>
+  <div class="compare">
+    <div class="panel rv"><h3>Claude, default</h3><ul><li>Purple-blue gradient on white</li><li>Three identical icon cards</li><li>“Revolutionize your workflow”</li><li>No keyboard focus, weak contrast</li><li>Never checked on mobile</li></ul></div>
+    <div class="panel win rv" style="--d:120"><h3>Claude + NavDesign</h3><ul><li>One named direction, committed to</li><li>Type, color and spacing as tokens</li><li>Specific, real copy</li><li>Audit script plus a QA checklist</li><li>One signature visual and transition</li></ul></div>
+  </div>
+</section>
+
+<section class="container" id="features">
+  <p class="eyebrow rv">What’s inside</p>
+  <h2 class="rv" style="--d:80">A whole design team in one skill.</h2>
+  <div class="bento">
+    <article class="card c1 rv"><span class="n">01</span><h3>10 aesthetic directions</h3><p>Editorial, Swiss, neo-brutalist, dark technical, luxury and more. Each ships with palette, type pairs and signature moves.</p></article>
+    <article class="card c2 rv" style="--d:80"><div class="big">0</div><h3>Dependencies</h3><p>Plain Markdown plus one Python script.</p></article>
+    <article class="card c3 rv"><span class="n">02</span><h3>Wow module</h3><p>Shader backdrops, kinetic type, magnetic cursors and View Transitions with performance guardrails.</p></article>
+    <article class="card c4 rv" style="--d:80"><span class="n">03</span><h3>Audit script</h3><p>Catches missing alt text, labels, viewport, heading order, placeholder text and focus styles.</p></article>
+    <article class="card c5 rv" style="--d:160"><span class="n">04</span><h3>Token-lean</h3><p>Short entry file; deep guides load only when a step needs them.</p></article>
+  </div>
+</section>
+
+<section class="container" id="how">
+  <p class="eyebrow rv">The loop</p>
+  <h2 class="rv" style="--d:80">Eight steps. Zero guesswork.</h2>
+  <ol class="steps">
+    <li class="rv"><b>Brief &amp; direction</b><span>Audience, goal, one named aesthetic.</span></li>
+    <li class="rv" style="--d:70"><b>Structure &amp; system</b><span>Real copy, then tokens for everything.</span></li>
+    <li class="rv" style="--d:140"><b>Build &amp; wow</b><span>Semantic, responsive, plus one spectacle.</span></li>
+    <li class="rv" style="--d:210"><b>Verify &amp; report</b><span>Audit, three viewports, honest notes.</span></li>
+  </ol>
+</section>
+
+<section class="final">
+  <div class="container in">
+    <h2 class="rv">Your next website won’t look like AI made it.</h2>
+    <div class="cta rv" style="--d:100"><a class="btn" href="https://github.com/nandapranav/navdesign">Get NavDesign free</a><a class="btn ghost" href="https://github.com/nandapranav/navdesign/stargazers">Star on GitHub</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="container row"><p>NavDesign · MIT licensed · Free forever</p><p>Built for Claude Code and Claude skills</p></div></footer>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+requestAnimationFrame(()=>document.body.classList.add('go'));
+document.body.classList.add('go');
+// scroll progress
+const bar=document.getElementById('progress');
+const upd=()=>{const h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'};
+addEventListener('scroll',upd,{passive:true});upd();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// copy
+document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy',1600)}catch(_){}};
+if(reduce)return;
+// card spotlight + tilt
+document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.setProperty('--ry',(x-.5)*10+'deg');c.style.setProperty('--rx',(.5-y)*10+'deg')});
+  c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+});
+// magnetic buttons
+document.querySelectorAll('.btn').forEach(b=>{
+  b.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+  b.addEventListener('pointerleave',()=>b.style.transform='');
+});
+// WebGL shader hero
+const c=document.getElementById('gl'),gl=c.getContext('webgl',{antialias:false,alpha:false});
+if(!gl)return;
+const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const fs=`precision mediump float;uniform vec2 r,m;uniform float t;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*2.2+(m-.5)*.5;
+ float a=n(q+vec2(t*.07,t*.05));float b=n(q*1.8+a*2.2-t*.08);float v=n(q+b*1.6);
+ vec3 c1=vec3(.03,.02,.09),c2=vec3(.35,.2,.95),c3=vec3(.72,1.,.23),c4=vec3(.2,.9,1.);
+ vec3 col=mix(c1,c2,smoothstep(.2,.8,v));col=mix(col,c4,smoothstep(.6,.95,b)*.5);col+=c3*pow(smoothstep(.62,.95,v*b*1.6),3.)*.55;
+ float d=distance(uv,m);col+=c3*.10*smoothstep(.4,0.,d);
+ gl_FragColor=vec4(col,1.);}`;
+const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+gl.useProgram(pr);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const uR=gl.getUniformLocation(pr,'r'),uM=gl.getUniformLocation(pr,'m'),uT=gl.getUniformLocation(pr,'t');
+let mx=.5,my=.5,tx=.5,ty=.5,vis=true;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight});
+const size=()=>{const d=Math.min(devicePixelRatio,1.5)*.75;c.width=c.clientWidth*d;c.height=c.clientHeight*d;gl.viewport(0,0,c.width,c.height)};
+size();addEventListener('resize',size);
+new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(c);
+const frame=ts=>{if(vis&&!document.hidden){mx+=(tx-mx)*.05;my+=(ty-my)*.05;gl.uniform2f(uR,c.width,c.height);gl.uniform2f(uM,mx,my);gl.uniform1f(uT,ts/1000);gl.drawArrays(gl.TRIANGLES,0,3)}requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

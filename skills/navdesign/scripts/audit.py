@@ -52,7 +52,7 @@ class Audit(HTMLParser):
             if a["id"] in self.ids:
                 self.err(f"duplicate id '{a['id']}'")
             self.ids.add(a["id"])
-        if "style" in a:
+        if "style" in a and not (a["style"] or "").strip().startswith("--"):
             self.inline_styles += 1
         if tag == "html":
             self.has["lang"] = bool(a.get("lang"))

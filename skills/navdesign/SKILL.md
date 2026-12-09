@@ -11,13 +11,16 @@ Design websites like a senior product designer who also ships code. Every page g
 
 ## The Loop (follow in order)
 
+The goal is a page people remember: sharp fundamentals plus one moment that makes visitors stop scrolling.
+
 1. **Brief** — Pin down audience, the one action the page must drive, brand personality, and constraints (stack, existing brand, deadline). If the user gave little, infer sensible answers and state them in two lines; ask only if a wrong guess would waste the whole build.
 2. **Direction** — Pick ONE named aesthetic direction from `references/directions.md` (or define a custom one) and commit. Write a 5-line design spec: direction, type pair, palette (with roles), spacing unit, motion rule. Show it before building.
 3. **Structure** — Draft the section list with one job per section and the headline of each. Content first: real copy, real numbers, real names. Read `references/content-and-copy.md`.
 4. **System** — Define tokens (CSS variables): colors, type scale, spacing scale, radius, shadow, easing. Read `references/typography-color.md` and `references/layout-spacing.md`. Nothing downstream uses a raw value.
 5. **Build** — Semantic HTML, mobile-first, tokens only. Read `references/components-and-motion.md` for components, states, and animation.
-6. **Verify** — Render it. Run `python3 scripts/audit.py <file-or-dir>`, then look at it at 390px, 768px and 1440px in a browser or screenshot tool. Work through `references/qa-checklist.md`. Fix, re-render, repeat.
-7. **Report** — Say what was built, the design spec used, and anything you could not verify.
+6. **Wow** — Unless the user wants a quiet, minimal page, add ONE signature visual and ONE signature transition from `references/wow.md` (shader backdrop, scroll-driven story, View Transitions, kinetic type, 3D tilt). Content must still work without them, and reduced motion must get a static equivalent.
+7. **Verify** — Render it. Run `python3 scripts/audit.py <file-or-dir>`, then look at it at 390px, 768px and 1440px in a browser or screenshot tool. Work through `references/qa-checklist.md`. Fix, re-render, repeat.
+8. **Report** — Say what was built, the design spec used, and anything you could not verify.
 
 Skip steps only for trivial edits (a color tweak, a padding fix). For those, still follow the system already in the project.
 
@@ -47,7 +50,7 @@ These patterns mark a page as generic. Avoid them unless the brief demands one, 
 | Glassmorphism and glow on everything | One surface treatment, used sparingly, with enough contrast |
 | Fake testimonials with stock faces | Real or clearly marked sample quotes with role and company |
 | Walls of equal-weight cards | Group, order and size by importance; one featured item |
-| Motion on every element | One orchestrated entrance, then purposeful micro-interactions |
+| Motion on every element | One orchestrated entrance, one signature spectacle, then purposeful micro-interactions |
 
 ## Quick Reference
 
@@ -86,5 +89,6 @@ Load only what the current step needs.
 - `references/layout-spacing.md` — grids, rhythm, section patterns, responsive rules
 - `references/components-and-motion.md` — nav, hero, buttons, forms, cards, footers, states, animation
 - `references/content-and-copy.md` — page structure by site type, headline and CTA writing
+- `references/wow.md` — signature transitions and visuals (View Transitions, scroll-driven animation, WebGL shader, magnetic cursor, 3D tilt, kinetic type) with performance guardrails
 - `references/qa-checklist.md` — the verification pass before delivery
 - `scripts/audit.py` — static HTML audit for accessibility, SEO and structure problems (run with `python3`)
