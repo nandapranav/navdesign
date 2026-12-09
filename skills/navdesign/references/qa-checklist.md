@@ -13,6 +13,7 @@ Run before saying a page is done. Mark each item pass, fail (then fix), or not v
 - [ ] Consistent spacing rhythm, alignment, radius, and icon style.
 - [ ] No text overlapping, clipped, or touching container edges; no horizontal scroll.
 - [ ] Images sharp, cropped well, consistent treatment; text over images is legible.
+- [ ] Header at 390px: logo and nav CTA each stay on one line (`white-space: nowrap`, shorten the CTA label on mobile).
 - [ ] Alignment holds at in-between widths (resize slowly from 320 to 1920).
 
 ## 3. Interaction
